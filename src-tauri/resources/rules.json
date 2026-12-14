@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "tags": {
+    "categories": [
+      { "name": "سياسة", "pattern": "الأسد|النظام|الحكومة|وزارة|الرئيس|الشرع|الدولة|الثورة|ثورة|الجيش|الأمن العام|الاحتلال|اسرائيل|إسرائيل|حزب|طائف|علوي|سني|درز|كرد|قسد|انتخاب|برلمان|مجلس الشعب|سياس" },
+      { "name": "كلام حاد/شتائم", "pattern": "(?<![؀-ۿ])(?:و|يا|ال)?(?:حمار|حمير|كلب|كلاب|تفه|تفو|زبال\\w*|حقير\\w*|واطي|خرا|منيك|عرص\\w*|شرموط\\w*|قحب\\w*|ساقط\\w*|جحش|حيوان\\w*|نذل\\w*|خنزير|خنازير|حرامي\\w*|كذاب\\w*|كذّاب\\w*|يلعن|لعنة|خونة|خائن|عميل|عملاء|شبيح\\w*|تشبيح|مطبل\\w*|طبال\\w*|ل\\*\\*)(?![؀-ۿ])" },
+      { "name": "شام كاش/احتيال", "pattern": "شام كاش|شامكاش|ShamCash|احتيال|نصب|نصاب|تحويل|حوال" },
+      { "name": "ألمانيا/لجوء", "pattern": "ألمانيا|المانيا|الألمان|جوب سنتر|جوبسنتر|Jobcenter|إقامة|اقامة|لجوء|ترحيل|الجنسية|AfD" },
+      { "name": "دين", "pattern": "الله أكبر|سبحان|استغفر|اللهم|الدين|قرآن|القرآن|إسلام|اسلام|مسيحي|كنيسة|جامع" }
+    ],
+    "mood": { "name": "مزاج حزين/غاضب", "actions": ["feeling sad", "feeling angry"] },
+    "empty_post": "بدون نص (مشاركة/صورة فقط)",
+    "empty_comment": "كومنت بدون نص (ستيكر/صورة)",
+    "short": { "name": "قصير جداً", "max_len": 15 }
+  },
+  "where": {
+    "pattern": "(?:on|to|in|the group:)\\s+(.+?)(?:'s (?:post|photo|video|comment|reel|Profile|live)|\\.$)",
+    "strip": " ‎.",
+    "own_from": "his own",
+    "own_to": "على شي إلك"
+  },
+  "risk": {
+    "prefix": "(?<![ء-ي])(?:و|ف|ب|ل|يا|ال|وال|يال)?",
+    "suffix": "(?![ء-ي])",
+    "words": {
+      "groups": ["علوي\\w*", "نصيري\\w*", "دروز", "درزي\\w*", "كرد", "اكراد", "كردي\\w*", "شيعه", "شيعي\\w*", "روافض", "رافضي\\w*", "مسيحي\\w*", "يهود", "يهودي\\w*", "اسماعيلي\\w*", "غجر", "اتراك", "لبنانيه", "لبنانيين", "اردنيين", "اجانب", "لاجيين", "افارقه"],
+      "dehum": ["خنازير", "خنزير", "كلاب", "حيوانات", "حشرات", "جراثيم", "نجس", "انجاس", "قذار\\w*", "وسخين", "زباله", "مجوس", "ابناء المتعه", "ابناء العلف", "عبيد", "همج", "قطيع", "بهايم"],
+      "slur": ["نصيري\\w*", "روافض", "مجوس", "ابناء المتعه", "نصيريه"],
+      "violence": ["اقتلو\\w*", "اقتلوه\\w*", "لازم ينقتل\\w*", "نقتل\\w*", "اذبحو\\w*", "دبحو\\w*", "نذبح\\w*", "ندبح\\w*", "اعدمو\\w*", "لازم يعدم\\w*", "اسحلو\\w*", "نسحل\\w*", "احرقو\\w*", "نحرق\\w*", "ابيدو\\w*", "نسحق\\w*", "لازم ينذبح\\w*", "بكسر راسك", "رح جيبك", "بعرف وين ساكن", "بعرف بيتك", "بدي ادفنك", "دمك حلال", "دمه حلال"],
+      "sexual": ["منيك\\w*", "نيك", "نيكه", "ينيك\\w*", "كس", "كسم\\w*", "كس امك", "كس اختك", "شرموط\\w*", "قحب\\w*", "عرص\\w*", "زب", "زبي", "طيز\\w*", "منتاك\\w*", "لوطي\\w*", "شاذ\\w*", "قواد\\w*", "عاهر\\w*", "ك ام", "كس ام\\w*", "شل\\*+", "طي\\*+", "من\\*+", "منيو\\*+", "ك\\*+", "كس\\*+", "قح\\*+", "شر\\*+", "شرم\\*+", "عر\\*+", "زب\\*+"],
+      "degrading": ["حمار", "حمير", "جحش", "جحاش", "كلب", "ابن الكلب", "واطي", "نذل\\w*", "ساقط\\w*", "حيوان", "خرا", "بخرا", "زبال\\w*", "حثاله", "ابناء العلف", "يلعن\\w*", "الله يلعن\\w*", "تفه", "تفو", "تفي", "خنزير", "خنازير", "وسخ", "وسخين", "منحط\\w*", "سرسري\\w*", "ابن الحرام", "ولاد الحرام", "ابن الذباب\\w*", "ابن التافه\\w*", "ابن الكلب\\w*", "يلع\\*+", "حشره", "حشرات", "صرماي\\w*", "صرامي", "صرم", "مزابل", "مزبله", "[ء-ي]{1,3}\\*{2,}"],
+      "mild": ["غبي", "غبيه", "اغبيا", "تافه\\w*", "سخيف\\w*", "اهبل", "احمق", "حمقى", "حقير\\w*", "قذر\\w*", "لعن", "لعنه"],
+      "political": ["شبيح\\w*", "تشبيح", "مطبل\\w*", "طبال\\w*", "بوق", "ابواق", "مكوع\\w*", "منحبكجي\\w*", "ذباب الكتروني"],
+      "accuse": ["حرامي\\w*", "حراميه", "كذاب\\w*", "عميل", "عملا", "خاين", "خاين\\w*", "خونه", "خاين", "مخبر\\w*", "مزور\\w*", "نصاب\\w*", "محتال\\w*", "لص", "لصوص", "مرتزق\\w*", "فاسد\\w*"],
+      "private": ["رقم هاتفه", "رقم تلفونه", "رقم موبايله", "رقمه", "عنوانه", "عنوان بيته", "ساكن ب", "صوره هويته", "هويته", "جوازه", "رقم الوطني", "الرقم الوطني"],
+      "orgs": ["داعش", "الدوله الاسلاميه", "حزب الله", "حزب اللات", "القاعده", "النصره", "جبهه النصره", "حماس", "القسام", "pkk", "العمال الكردستاني", "هيئه تحرير الشام", "الحرس الثوري", "فاغنر"],
+      "praise": ["ينصر\\w*", "نصرهم", "ابطال", "البطل", "بطل", "مجاهد\\w*", "تحيه ل\\w*", "عاشت", "يعيش", "تعيش", "المجد ل\\w*", "الله يحمي\\w*", "رجال الله", "شهيد", "شهدا", "قادتنا", "فخر\\w*"],
+      "public": ["بشار", "الاسد", "حافظ", "ماهر", "الشرع", "الجولاني", "نصرالله", "نصر الله", "بوتين", "ترامب", "اردوغان", "خامنيي", "السيسي", "نتنياهو", "الرييس", "الوزير", "الحكومه", "النظام", "الدوله", "الجيش", "ايران", "روسيا", "اسراييل", "امريكا", "الاحتلال", "المليشيات", "الميليشيات", "الفصايل", "قسد"],
+      "news": ["عاجل", "مصادر", "وكاله", "وكالات", "بيان", "اعلن\\w*", "صرح", "تصريح\\w*", "نقلا عن", "المرصد", "مراسل\\w*"]
+    },
+    "you": "(?<![ء-ي])(?:انت|انتي|انتو|انتم|يا|ياا|لك|الك|عليك|منك|فيك|امك|ابوك|اختك)(?![ء-ي])",
+    "person_name": "^[A-Za-zء-ي]+ [A-Za-zء-ي]+\\s",
+    "phone": "(?<![\\p{L}\\p{N}_/=\\[:@.])(?:\\+|00)\\d{2,3}[\\d \\-]{7,14}\\d(?![\\d:])|(?<![\\p{L}\\p{N}_/=\\[:@.])0\\d{2,4}[ \\-]?\\d{6,9}(?![\\d:])",
+    "mail": "[\\p{L}\\p{N}_.\\-]+@(?!anasaounalsoud)[\\p{L}\\p{N}_\\-]+\\.[\\p{L}\\p{N}_]+",
+    "not_person_where": ["على شي إلك", "a comment"],
+    "near_chars": 45,
+    "praise_chars": 40,
+    "max_hits": 4,
+    "dup_min_len": 25,
+    "dup_min_count": 3,
+    "labels": {
+      "hate": ["خطاب كراهية ضد فئة محمية", "عالي"],
+      "slur": ["ألفاظ طائفية مسيئة", "عالي"],
+      "violence": ["تحريض على العنف أو تهديد", "عالي"],
+      "violence_news": ["عنف بسياق خبر", "متوسط"],
+      "sexual_person": ["إهانة جنسية أو بذيئة لشخص", "عالي"],
+      "sexual": ["ألفاظ بذيئة", "متوسط"],
+      "degrading_person": ["إهانة مهينة لشخص", "متوسط"],
+      "degrading_public": ["إهانة لشخصية عامة أو جهة", "منخفض"],
+      "degrading": ["ألفاظ مهينة عامة", "منخفض"],
+      "mild": ["إهانة خفيفة لشخص", "منخفض"],
+      "political": ["وصف سياسي حاد", "منخفض"],
+      "defamation": ["اتهام شخص (ميتا ما بتحذف عادةً)", "منخفض"],
+      "contact": ["رقم أو إيميل بالنص", "منخفض"],
+      "private": ["نشر معلومات شخصية عن حدا", "متوسط"],
+      "orgs_praise": ["مدح أو دعم منظمة مصنّفة خطرة", "متوسط"],
+      "spam": ["نص مكرر (سبام)", "منخفض"]
+    },
+    "spam_note": "مكرر {n} مرات",
+    "except": ["فخرا", "فخر", "بلوطي"],
+    "langs": {
+      "1_ar_dialects": {
+        "prefix": "(?<![ء-ي])(?:و|ف|ب|ل|يا|ال|وال|يال)?",
+        "suffix": "(?![ء-ي])",
+        "words": {
+          "groups": ["مثلي\\w*", "مثليين", "شواذ", "نسوان", "فلسطينيين", "عراقيين", "مصريين", "سودانيين", "ايزيدي\\w*", "سريان", "ارمن", "شركس", "تركمان", "نصاري", "اسماعيليه", "سنه والشيعه"],
+          "dehum": ["قرود", "جرذان", "فيران", "صراصير", "ديدان", "وحوش", "اوباش", "رعاع", "دواب", "جراد", "بقر", "نعاج"],
+          "slur": ["خول", "زامل", "صفوي\\w*", "صفويين", "نواصب", "ناصبي\\w*", "مجوسي\\w*"],
+          "violence": ["بدي اقتلك", "رح اقتلك", "حقتلك", "هقتلك", "حموتك", "رح موتك", "بموتك", "بذبحك", "اذبحك", "بدبحك", "رح ادبحك", "بطخك", "رح اطخك", "بفجرك", "رح فجرك", "بحرقك", "رح احرقك", "نحرقكم", "بفقع راسك", "بكسر ايدك", "بكسر رجلك", "يستاهل الموت", "تستاهل الموت", "لازم يموت\\w*", "ابيدوهم", "امسحوهم"],
+          "sexual": ["متناك\\w*", "معرص\\w*", "منيوك\\w*", "خول", "زامل", "عير", "عيري", "عيرك", "تبون", "زبر", "داعر\\w*", "انيك\\w*", "بنيك\\w*", "نياك\\w*", "كسختك", "كس اخت\\w*", "مومس", "ابن الشرموطه", "ابن القحبه"],
+          "degrading": ["تيس", "بغل", "ثور", "مطي", "زمال", "جزمه", "قرد", "سافل\\w*", "ابن الوسخه", "بنت الوسخه", "وسخه", "خايس", "خانز", "زق", "وصخ", "يلعن ابوك", "يلعن دينك", "يلعن ربك", "يلعن شرفك", "يلعن اختك", "يلعن امك", "عديم الشرف", "بلا شرف", "قليل الشرف", "ابن ستين كلب", "كلب ابن كلب", "بهيمه", "حيوانه"],
+          "mild": ["متخلف\\w*", "معاق\\w*", "عبيط\\w*", "خبل", "مخبل\\w*", "دلخ", "هطف", "مكلخ", "حمق", "وقح\\w*", "قليل الادب", "قليل الحيا", "قليل الذوق", "بلا مخ", "بلا عقل", "جبان\\w*", "مريض نفسي"],
+          "political": ["عبيد البوط", "لاعقي البوط", "لحاسين البوط", "لحاس\\w*", "خرفان", "تكفيري\\w*", "دواعش", "مطبلاتي\\w*", "مطبلجي\\w*", "سحيج\\w*"],
+          "accuse": ["منافق\\w*", "مرتشي\\w*", "مختلس\\w*", "جاسوس\\w*", "سارق\\w*", "دجال\\w*", "متحرش\\w*", "مغتصب\\w*", "قاتل\\w*", "سراق"],
+          "private": ["رقم جواله", "جواله", "رقمها", "عنوانها", "ساكنه ب", "ساكنين ب", "هويتها", "جوازها", "رقم تلفونها", "رقم موبايلها", "بيته ب", "بيتو ب"],
+          "orgs": ["دواعش", "الحوثي\\w*", "انصار الله", "طالبان", "بوكو حرام", "فيلق القدس", "الجهاد الاسلامي", "حراس الدين", "الحشد الشعبي"],
+          "praise": ["بايعنا", "نبايع", "البيعه ل\\w*", "رجالنا", "الله يحميهم"],
+          "news": ["رويترز", "فرانس برس", "افادت", "وفق مصادر", "حسب مصادر"]
+        }
+      },
+      "2_arabizi": {
+        "prefix": "(?<![\\p{L}\\p{N}])(?:ya|ya |el|il|al|w)?",
+        "suffix": "(?![\\p{L}\\p{N}])",
+        "you": "(?<![\\p{L}\\p{N}])(?:enta|inta|ent|enti|inti|ento|into|entu|ya|3leik|3lek|3alek|3aleik|elak|ilak|lak|minak|mnak|feek|fik|emak|imak|ommak|2emak|abook|abuk|e5tak|ekhtak|o5tak)(?![\\p{L}\\p{N}])",
+        "words": {
+          "groups": ["3alawi\\w*", "alawi\\w*", "nseiri\\w*", "nusayri\\w*", "drouz", "druze", "durzi", "akrad", "kurdi\\w*", "shi3a", "shi3i\\w*", "masi7i\\w*", "yahud", "yahood", "ghajar", "atrak", "lajiin", "sooriyeen", "souriyeen"],
+          "dehum": ["5anazir", "khanazir", "klab", "7ayawanat", "hayawanat", "7asharat", "hasharat", "nijis", "anjas", "3abid", "ebid", "bahayem", "baha2em", "2rud", "urood"],
+          "slur": ["nseiri\\w*", "nusayri\\w*", "rawafed", "rawafid", "majous", "majoos", "nawaseb", "safawi\\w*", "khawal", "5awal", "zamel"],
+          "violence": ["2etlak", "e2tlak", "a2tlak", "eqtlak", "aqtulak", "ba2tlak", "b2etlak", "ha2tlak", "7a2tlak", "bedba7ak", "bdab7ak", "adba7ak", "edba7ak", "dab7ak", "bmawtak", "bmawwtak", "ra7 mawtak", "bed2ak", "btokhak", "bto5ak", "e2tlouhon", "e2tlohom", "edb7ouhon", "dam ak 7alal", "damo 7alal"],
+          "sexual": ["kos", "kus", "kss", "kosomak", "kosomk", "kos omak", "kos emak", "kos e5tak", "kos ekhtak", "kosokhtak", "ayre", "ayri", "ayrak", "3ayr", "3ayri", "zeb", "zebi", "zeby", "zebbi", "neek", "neik", "nayek", "manyak", "manyok", "manyouk", "mnayak", "mnayek", "sharmouta", "sharmota", "sharmoota", "sharmut\\w*", "a7ba", "2a7ba", "ahba", "qa7ba", "kahba", "ka7ba", "3ars", "3arss", "m3aras", "mo3aras", "m3arras", "teez", "tiz", "teezak", "tizak", "lo6i", "luti", "khawal", "5awal", "metnak", "mitnak", "mitnaka", "a7a", "ibn el sharmouta", "ibn el 2a7ba"],
+          "degrading": ["7mar", "hmar", "7mir", "7mara", "7imar", "kalb", "kaleb", "ibn el kalb", "ibn al kalb", "ibn kalb", "jahsh", "ja7sh", "wati", "waty", "khara", "5ara", "zbale", "zbele", "zbeleh", "zbeli", "7ayawan", "hayawan", "7aywan", "khanzir", "5anzir", "wese5", "wesekh", "wis5", "sarsari", "yel3an", "yil3an", "yl3n", "yel3an abook", "yel3an rabak", "tfeh", "tfeh 3aleik", "7a2ir", "haqir", "7akir", "safel", "sefel", "tees"],
+          "mild": ["ghabi", "8abi", "ghaby", "8aby", "ghabiyye", "tafeh", "tafih", "habal", "ahbal", "a7bal", "a7ma2", "ahmaq", "mt5alef", "mitkhalef", "m5alaf", "sa5ef", "sakhif", "3abeet", "3abit", "khabal", "5abal", "m5abal", "jaban"],
+          "political": ["shabi7", "shabbi7", "shabbiha", "shabee7", "shabiha", "mnhebakji", "mn7ebakji", "mnhbkji", "mtabbel", "tabbal", "mkawe3", "mkawwe3", "fouloul", "flool"],
+          "accuse": ["7arami", "harami", "7aramiye", "kazzab", "kazab", "kaddab", "kazzabe", "3amil", "khayen", "5ayen", "5ayn", "khain", "nassab", "mokhber", "m5abar", "mo5ber"],
+          "orgs": ["daesh", "da3esh", "dawa3esh", "hezbollah", "7ezballah", "hizbullah", "nusra", "jabhat al nusra", "hts", "7ayat ta7rir el sham", "hamas", "7amas", "pkk"],
+          "praise": ["yansorhom", "allah yinsorhom", "allah yan9orhom", "abtal", "mujahid\\w*", "moujahid\\w*", "tahya l\\w*"],
+          "public": ["bashar", "assad", "el assad", "al assad", "hafez", "maher", "jolani", "joulani", "el shar3", "al sharaa", "nasrallah", "putin", "trump", "erdogan", "sisi", "netanyahu"]
+        }
+      },
+      "3_en": {
+        "leet": true,
+        "you": "(?<![\\p{L}\\p{N}])(?:you|u|ur|your|youre|you're|yourself|ya|yall|y'all)(?![\\p{L}\\p{N}])",
+        "words": {
+          "groups": ["muslims?", "moslems?", "jews", "jewish people", "christians?", "arabs", "blacks", "black people", "white people", "gays", "gay people", "lesbians", "trans people", "transgender\\w*", "refugees", "migrants", "immigrants", "asians", "africans", "mexicans", "women", "shias?", "sunnis?", "alawites?", "kurds", "syrians", "palestinians", "israelis", "turks", "roma", "gypsies"],
+          "dehum": ["animals", "vermin", "rats", "cockroach\\w*", "parasites?", "pigs", "dogs", "apes", "monkeys", "savages?", "subhumans?", "sub-humans?", "filth", "scum", "plague", "disease", "trash", "garbage", "cancer", "invaders", "barbarians", "cattle", "insects"],
+          "slur": ["nigg(?:er|a|az|ers|as)\\w*", "faggots?", "fags?", "dykes?", "trann(?:y|ies)", "kikes?", "spics?", "chinks?", "wetbacks?", "ragheads?", "towelheads?", "sandn\\w*", "pakis?", "gooks?", "coons?", "camel jockeys?", "muzzies?", "retards?", "heil hitler", "sieg heil", "gas the \\w+"],
+          "violence": ["kill (?:you|u|him|her|them|ya|yourself|urself|all)", "i(?:'ll| will| am gonna|m gonna| gonna) kill", "should be killed", "must be killed", "deserves? to die", "hope (?:you|u|he|she|they) die\\w*", "kys", "go die", "shoot (?:you|u|him|her|them)", "i(?:'ll| will) shoot", "hang (?:them|him|her|you)", "behead\\w*", "slaughter (?:them|all|you)", "exterminate\\w*", "wipe them out", "i know where you live", "watch your back", "you(?:'re| are) dead", "ur dead", "burn them", "stab (?:you|him|her|them)", "beat you up", "death to \\w+"],
+          "sexual": ["fuck\\w*", "fck\\w*", "fuk\\w*", "motherfuck\\w*", "mf", "stfu", "cunts?", "dickhead\\w*", "pussy", "pussies", "cocksucker\\w*", "whores?", "sluts?", "bitch\\w*", "son of a bitch", "wanker\\w*", "twats?", "slags?", "skank\\w*", "blowjob\\w*", "suck my \\w+", "jerk off"],
+          "degrading": ["asshole\\w*", "arsehole\\w*", "ass", "jackass\\w*", "dumbass\\w*", "piece of shit", "shit\\w*", "bullshit", "scumbag\\w*", "scum", "lowlife\\w*", "pig", "swine", "rat", "shithead\\w*", "dirtbag\\w*", "douche\\w*", "prick\\w*", "bastards?", "damn you", "screw you", "go to hell", "burn in hell", "trash", "garbage human", "waste of space", "disgusting"],
+          "mild": ["idiot\\w*", "stupid", "dumb", "moron\\w*", "fool", "fools", "loser\\w*", "clown\\w*", "pathetic", "worthless", "ugly", "imbecile\\w*", "dimwit\\w*", "nitwit\\w*", "brainless", "clueless", "shut up", "get lost", "coward\\w*"],
+          "political": ["regime thugs?", "shabiha", "bootlicker\\w*", "boot licker\\w*", "sellouts?", "propagandist\\w*", "troll farm", "paid trolls?", "sheeple", "libtard\\w*", "nazis?", "fascists?", "commie\\w*", "terrorist supporter\\w*"],
+          "accuse": ["liars?", "thief", "thieves", "traitors?", "crook\\w*", "scammer\\w*", "con man", "conman", "snitch\\w*", "spy", "rapist\\w*", "pedo\\w*", "paedo\\w*", "pedophile\\w*", "criminal\\w*", "murderer\\w*", "corrupt", "hypocrite\\w*", "fraudster\\w*"],
+          "private": ["his number is", "her number is", "his phone number", "her phone number", "lives at", "home address", "his address", "her address", "passport number", "id number", "social security"],
+          "orgs": ["isis", "isil", "daesh", "islamic state", "al qaeda", "al-qaeda", "hezbollah", "hizbollah", "hamas", "taliban", "boko haram", "hts", "hayat tahrir al-sham", "wagner group", "pkk", "houthis?", "kkk", "ku klux klan", "proud boys"],
+          "praise": ["long live", "glory to", "victory to", "heroes", "hero", "martyrs?", "god bless", "we stand with", "salute\\w*", "proud of", "mujahid\\w*", "brave fighters", "support (?:for )?(?:the )?\\w+"],
+          "public": ["assad", "bashar", "putin", "trump", "biden", "erdogan", "netanyahu", "sisi", "khamenei", "jolani", "al-sharaa", "sharaa", "the government", "the regime", "the president", "the minister", "the army", "the police", "politicians?"],
+          "news": ["breaking", "reportedly", "according to", "sources say", "reuters", "associated press", "afp", "statement", "announced", "spokesperson", "correspondent"]
+        }
+      },
+      "4_de": {
+        "leet": true,
+        "you": "(?<![\\p{L}\\p{N}])(?:du|dich|dir|dein|deine|deinen|deiner|deinem|euch|euer|eure)(?![\\p{L}\\p{N}])",
+        "words": {
+          "groups": ["muslime", "moslems", "juden", "christen", "araber", "schwarze", "auslaender", "fluechtlinge", "gefluechtete", "migranten", "asylanten", "asylbewerber", "tuerken", "kurden", "syrer", "afghanen", "schwule", "lesben", "transmenschen", "frauen", "roma", "sinti", "polen", "russen", "deutsche", "alawiten"],
+          "dehum": ["tiere", "viecher", "ratten", "ungeziefer", "parasiten", "schmarotzer", "abschaum", "pack", "gesindel", "dreckspack", "kakerlaken", "schweine", "affen", "untermenschen", "pest", "seuche", "invasoren", "barbaren"],
+          "slur": ["kanake\\w*", "kanacke\\w*", "neger\\w*", "zigeuner\\w*", "schwuchtel\\w*", "kameltreiber\\w*", "kopftuchmaedchen", "musel\\w*", "fidschi\\w*", "polacke\\w*", "itaker", "sieg heil", "heil hitler"],
+          "violence": ["ich bring dich um", "ich bringe dich um", "bring (?:dich|ihn|sie|euch) um", "umbringen", "abstechen", "abknallen", "erschiessen", "erschiesst", "aufhaengen", "vergasen", "ins gas", "an die wand stellen", "totschlagen", "kopf ab", "ich weiss wo du wohnst", "du bist tot", "stirb", "verreck\\w*", "abschlachten", "toeten", "auslöschen", "ausloeschen", "tod (?:den|dem|allen) \\w+"],
+          "sexual": ["fick\\w*", "hure\\w*", "hurensohn\\w*", "huso", "schlampe\\w*", "nutte\\w*", "fotze\\w*", "wichser\\w*", "schwanzlutscher\\w*", "arschficker\\w*", "ficker", "blasen", "missgeburt\\w*"],
+          "degrading": ["arschloch\\w*", "arsch", "drecksau\\w*", "drecks\\w+", "sau", "schwein", "penner\\w*", "spast\\w*", "spasti\\w*", "mongo\\w*", "bastard\\w*", "scheiss\\w*", "verpiss dich", "halt die fresse", "halts maul", "halt dein maul", "fresse", "leck mich", "kotzbrocken", "pisser", "missgeburt", "abschaum", "made", "assi\\w*", "asozial\\w*"],
+          "mild": ["idiot\\w*", "dummkopf\\w*", "dumm", "bloed\\w*", "depp\\w*", "trottel\\w*", "vollpfosten", "vollidiot\\w*", "honk\\w*", "lappen", "versager\\w*", "loser", "hirni", "spinner\\w*", "witzfigur\\w*", "hohlkopf\\w*", "feigling\\w*", "behindert\\w*"],
+          "political": ["nazi\\w*", "faschist\\w*", "volksverraeter\\w*", "luegenpresse", "gutmensch\\w*", "versifft\\w*", "systemling\\w*", "bonze\\w*", "terroristenfreund\\w*"],
+          "accuse": ["luegner\\w*", "dieb\\w*", "betrueger\\w*", "verraeter\\w*", "verbrecher\\w*", "kinderschaender\\w*", "vergewaltiger\\w*", "moerder\\w*", "korrupt\\w*", "heuchler\\w*", "spitzel\\w*", "abzocker\\w*", "schwindler\\w*"],
+          "private": ["seine nummer", "ihre nummer", "seine handynummer", "ihre handynummer", "wohnt in der", "wohnt in", "seine adresse", "ihre adresse", "adresse von", "ausweisnummer", "passnummer"],
+          "orgs": ["isis", "islamischer staat", "is-terroristen", "hisbollah", "hamas", "al-qaida", "al qaida", "taliban", "pkk", "graue woelfe", "hizb ut-tahrir", "hts", "nsu"],
+          "praise": ["es lebe", "ehre den", "ruhm den", "helden", "held", "maertyrer", "wir stehen hinter", "sieg den", "stolz auf"],
+          "public": ["merz", "scholz", "merkel", "weidel", "hoecke", "afd", "die regierung", "der kanzler", "die kanzlerin", "der minister", "die polizei", "die bundeswehr", "politiker", "assad", "putin", "erdogan", "trump"],
+          "news": ["eilmeldung", "laut", "berichtet\\w*", "quellen", "dpa", "mitteilung", "erklaerung", "meldet", "korrespondent\\w*"]
+        }
+      }
+    },
+    "context": {
+      "near_you": 15,
+      "short_reply": 80,
+      "negation": "(?:^|[^\\p{L}])(?:مو|مش|ماني|مانك|مانو|مانه|مانها|مب|موب|مهو|مهي|ليس|لست|لسنا|not|isn't|isnt|aren't|arent|ain't|aint|never|nicht|kein|keine|keiner|keinen|nie)\\s+(?:\\p{L}+\\s+)?$",
+      "self_ref": "(?:^|[^\\p{L}])(?:انا|اني|حالي|نفسي|i'm|im|i am|ich bin|bin ich)\\s+(?:(?:كتير|كثير|شوي|very|so|such|a|an|ein|eine|ganz|so ein|so eine)\\s+)?$",
+      "quote": "(?:^|[^\\p{L}])(?:قال|قالو|قالت|قلي|قالي|قلتلي|بيقول|بقول|يقول|بيقولو|يقولو|عم يقول|بيتهم\\p{L}*|اتهم\\p{L}*|اتهامي|said|says|called|calls|accused|accuses|sagte|sagt|sagen|nannte|nennt|nennen)\\s+(?:\\p{L}+\\s+){0,2}$",
+      "not_person_after": "^\\s*(?:هال|ه)?(?:حياه|الحياه|دنيا|الدنيا|وضع|الوضع|بلد|البلد|شغله|ساعه|الساعه|يوم|اليوم|زمن|الزمن|غربه|الغربه|حظ|الحظ|حظي|نت|النت|كهربا|الكهربا|طقس|الطقس|عيشه|العيشه|this life|life|this shit|the weather|this weather|monday|das leben|dieses wetter|das wetter|montag)(?:[^\\p{L}]|$)",
+      "laugh": "ههه|خخخ|😂|🤣|😹|😆|(?:^|[^\\p{L}])(?:lo+l|lmao|lmfao|rofl|ha(?:ha)+|xd|hihi)(?:[^\\p{L}]|$)"
+    }
+  }
+}

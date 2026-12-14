@@ -1,0 +1,38 @@
+{
+  "productName": "FB-Analyzer",
+  "version": "1.3.0",
+  "identifier": "com.anas.fbanalyzer",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://media.localhost; media-src http://media.localhost; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; form-action 'none'",
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Anas Aoun Alsoud",
+    "copyright": "© 2026 Anas Aoun Alsoud. MIT License.",
+    "category": "Utility",
+    "shortDescription": "Review and clean up your Facebook data export, fully offline",
+    "longDescription": "FB Analyzer reads the ZIP you download from Facebook and helps you review, flag and clean up old posts, comments, messages and reactions. It also finds personal information and photo locations. Everything runs on your computer; nothing is sent anywhere.",
+    "homepage": "https://www.anasaounalsoud.eu/",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "Arabic", "German"],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

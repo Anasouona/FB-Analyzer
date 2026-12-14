@@ -1,0 +1,21 @@
+# Build output
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.exe
+*.msi
+
+# Personal data: never commit
+/src-tauri/resources/private/
+decisions.json
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

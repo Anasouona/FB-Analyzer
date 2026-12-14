@@ -1,0 +1,34 @@
+[package]
+name = "fb-analyzer"
+version = "1.3.0"
+description = "Offline reviewer for Facebook data exports"
+authors = ["Anas Aoun Alsoud"]
+license = "MIT"
+homepage = "https://www.anasaounalsoud.eu/"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+fancy-regex = "0.14"
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# قفل البرنامج: تشفير نصوص التحليل بالقاعدة (كلهم موجودين محلياً، بدون نت)
+aes = "0.8"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+sha2 = "0.10"
+getrandom = "0.3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محلل فيسبوك</title>
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;const l=localStorage.getItem('lang');if(l&&l!=='ar'){document.documentElement.lang=l;document.documentElement.dir='ltr'}}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<!-- شريط العنوان: بدل شريط ويندوز (بتسحب النافذة منه، ودبل كليك بيكبّرها) -->
+<header class="titlebar" data-tauri-drag-region>
+ <div class="tb-brand" data-tauri-drag-region>
+  <div class="logo" data-tauri-drag-region><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></div>
+  <span class="tb-name" data-t="app" data-tauri-drag-region>محلل فيسبوك</span>
+  <span class="tb-ver" id="ver" data-tauri-drag-region></span>
+ </div>
+ <div class="tb-file" id="tbFile" data-tauri-drag-region></div>
+ <div class="tb-btns">
+  <button class="tb-btn" id="tbMin" data-tt="winMin"><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></button>
+  <button class="tb-btn" id="tbMax" data-tt="winMax"><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></button>
+  <button class="tb-btn close" id="tbClose" data-tt="winClose"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+ </div>
+</header>
+
+<div class="app">
+
+<aside class="side">
+
+ <button class="file" id="pick" data-tt="pickTitle">
+  <span class="ico" data-i="file"></span>
+  <span class="file-txt"><span class="file-label" data-t="fileLabel"></span><span class="file-name" id="fileName" data-t="fileNone"></span></span>
+  <span class="ico sm" data-i="swap"></span>
+ </button>
+
+ <div class="side-scroll">
+  <section class="fgroup">
+   <div class="flabel" data-t="fMark"></div>
+   <div class="seg wrap" data-for="mark"><button data-v="" data-t="all"></button><button data-v="none" data-t="noDecision"></button><button data-v="del" class="t-del" data-t="del"></button><button data-v="arc" class="t-arc" data-t="arc"></button><button data-v="keep" class="t-keep" data-t="keep"></button></div>
+   <input type="hidden" id="mark">
+  </section>
+
+  <section class="fgroup">
+   <div class="flabel" data-t="fKind"></div>
+   <div class="seg wrap" data-for="kind"><button data-v="" data-t="all"></button><button data-v="منشور" data-t="posts"></button><button data-v="كومنت" data-t="comments"></button><button data-v="رسالة" data-t="msgs"></button><button data-v="تفاعل" data-t="reacts"></button></div>
+   <input type="hidden" id="kind">
+  </section>
+
+  <section class="fgroup">
+   <div class="flabel" data-t="fProgress"></div>
+   <div class="seg" data-for="progress"><button data-v="" data-t="all"></button><button data-v="left" data-t="pLeft"></button><button data-v="done" class="t-keep" data-t="pDone"></button></div>
+   <input type="hidden" id="progress">
+  </section>
+
+  <section class="fgroup">
+   <label class="flabel" for="who" data-t="fWho"></label>
+   <div class="who-box"><span class="ico sm" data-i="user"></span><input type="search" id="who" list="whoList" autocomplete="off" data-tp="whoPh"><datalist id="whoList"></datalist></div>
+  </section>
+
+  <div class="fsep"></div>
+
+  <section class="fgroup">
+   <label class="flabel" for="clf" data-t="fClf"></label>
+   <select id="clf"><option value="" data-t="all"></option><option value="DA" data-t="clfDA"></option><option value="D" data-t="clfD"></option><option value="A" data-t="clfA"></option><option value="K" data-t="clfK"></option></select>
+  </section>
+
+  <section class="fgroup">
+   <label class="flabel" for="risk" data-t="fRisk"></label>
+   <select id="risk"><option value="" data-t="all"></option><option value="1" data-t="risk1"></option><option value="2" data-t="risk2"></option><option value="3" data-t="risk3"></option></select>
+  </section>
+
+  <section class="fgroup">
+   <label class="flabel" for="pii" data-t="fPii"></label>
+   <select id="pii"><option value="" data-t="all"></option><option value="any" data-t="piiAny"></option><option value="phone" data-t="pii.phone"></option><option value="email" data-t="pii.email"></option><option value="address" data-t="pii.address"></option><option value="iban" data-t="pii.iban"></option><option value="card" data-t="pii.card"></option><option value="password" data-t="pii.password"></option><option value="id" data-t="pii.id"></option><option value="location" data-t="pii.location"></option><option value="ip" data-t="pii.ip"></option></select>
+  </section>
+
+  <section class="fgroup">
+   <label class="flabel" for="aimin" data-t="fAi"></label>
+   <select id="aimin"><option value="" data-t="aiAll"></option><option value="90" data-t="ai90"></option><option value="75" data-t="ai75"></option><option value="50" data-t="ai50"></option><option value="-25" data-t="aiLow"></option></select>
+  </section>
+
+  <section class="fgroup">
+   <label class="flabel" for="month" data-t="fMonth"></label>
+   <select id="month"><option value="" data-t="allMonths"></option></select>
+  </section>
+
+  <div class="fsep"></div>
+
+  <section class="fgroup">
+   <div class="flabel" data-t="fTopics"></div>
+   <div class="chips" id="chips"></div>
+  </section>
+ </div>
+
+ <div class="side-foot">
+  <button class="ghost" id="reset"><span class="ico sm" data-i="x"></span><span data-t="reset"></span></button>
+  <select id="lang" class="lang" data-tt="lang"></select>
+  <button class="icon-btn" id="rulesBtn" data-tt="rules"><span class="ico" data-i="gear"></span></button>
+  <button class="icon-btn" id="theme"><span class="ico" data-i="monitor"></span></button>
+  <button class="credit" id="credit"><img src="img/developer.jpg" alt=""><span data-t="devBy"></span> <b>Anas Aoun Alsoud</b></button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <div class="tabs"><button data-tab="review" class="on"><span class="ico sm" data-i="list"></span><span data-t="tabReview"></span></button><button data-tab="clean"><span class="ico sm" data-i="broom"></span><span data-t="tabClean"></span></button><button data-tab="insights"><span class="ico sm" data-i="chart"></span><span data-t="tabInsights"></span></button></div>
+  <div class="search">
+   <span class="ico" data-i="search"></span>
+   <input type="search" id="q" data-tp="search">
+  </div>
+  <select id="sort" class="sort" data-tt="sortTitle"><option value="new" data-t="sNew"></option><option value="old" data-t="sOld"></option><option value="risk" data-t="sRisk"></option><option value="ai" data-t="sAi"></option><option value="unsure" data-t="sUnsure"></option></select>
+  <div class="menu">
+   <button class="btn" id="bulkBtn"><span class="ico sm" data-i="layers"></span><span data-t="actions"></span><span class="ico sm" data-i="chev"></span></button>
+   <div class="menu-pop" id="bulkMenu" hidden>
+    <button id="applyCl"><span class="ico sm" data-i="brain"></span><span data-t="applyCl"></span></button>
+    <button id="bulkDel"><span class="ico sm" data-i="trash"></span><span data-t="bulkDel"></span></button>
+    <button id="bulkClr"><span class="ico sm" data-i="eraser"></span><span data-t="bulkClr"></span></button>
+    <div class="menu-sep"></div>
+    <button id="expMarks"><span class="ico sm" data-i="download"></span><span data-t="exportMarks"></span></button>
+    <button id="impMarks"><span class="ico sm" data-i="upload"></span><span data-t="importMarks"></span></button>
+    <div class="menu-sep"></div>
+    <button id="report"><span class="ico sm" data-i="print"></span><span data-t="report"></span></button>
+   </div>
+  </div>
+  <button class="btn pri" id="exp"><span class="ico sm" data-i="download"></span><span data-t="export"></span></button>
+ </header>
+
+ <div class="content">
+  <div id="review">
+   <div class="stats" id="stats"></div>
+   <div class="ai" id="aibox"></div>
+   <div id="list"></div>
+   <div class="pager" id="pager"></div>
+  </div>
+  <div id="clean" hidden></div>
+  <div id="insights" hidden></div>
+ </div>
+ <footer class="statusbar"><span id="count"></span><span class="hint" data-t="hint"></span></footer>
+</main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="modal" id="modal" hidden><div class="modal-box"><div class="modal-ico"><span class="ico" data-i="alert"></span></div><div class="modal-text" id="modalText"></div><div class="modal-acts"><button class="btn" id="modalNo" data-t="cancel"></button><button class="btn pri" id="modalYes" data-t="confirm"></button></div></div></div>
+
+<div class="lightbox" id="lightbox" hidden></div>
+<div class="modal" id="rulesModal" hidden><div class="modal-box wide">
+ <div class="rules-head"><span class="ico" data-i="gear"></span><h2 data-t="rulesTitle"></h2><span class="pill" id="rulesState"></span><button class="icon-btn" id="rulesClose"><span class="ico" data-i="x"></span></button></div>
+ <div class="seg rules-tabs" id="rulesTabs"><button data-v="topics" class="on" data-t="rTopics"></button><button data-v="words" data-t="rWords"></button><button data-v="context" data-t="rContext"></button><button data-v="security" data-t="tSecurity"></button><button data-v="backups" data-t="tBackups"></button><button data-v="about" data-t="tAbout"></button></div>
+ <div class="rules-body" id="rulesBody"></div>
+ <div class="rules-err" id="rulesErr" hidden></div>
+ <div class="modal-acts" id="rulesActs"><button class="btn ghost-btn" id="rulesReset" data-t="rReset"></button><span class="grow"></span><button class="btn pri" id="rulesSave" data-t="rSave"></button></div>
+</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body></html>

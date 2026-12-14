@@ -1,0 +1,38 @@
+# Push a tag like v1.3.0 → builds the Windows installer and attaches it to a draft GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Tests
+        working-directory: src-tauri
+        run: cargo test --release --locked
+      - name: Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: .
+          tauriScript: tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: FB Analyzer ${{ github.ref_name }}
+          releaseBody: |
+            Download `FB-Analyzer_*_x64-setup.exe` below and run it. No admin rights needed.
+            التنصيب: نزّل ملف `x64-setup.exe` تحت وشغّله.
+          releaseDraft: true
+          prerelease: false
