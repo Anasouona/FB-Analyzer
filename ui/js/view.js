@@ -116,7 +116,7 @@ function stats(res){const s=res.stats,done=s.del+s.arc+s.keep;
  const lg=(c,num,l)=>`<span class="lg ${c}"><i></i><b>${n(num)}</b>${l}</span>`;
  return `<div class="ledger-top"><div><div class="ledger-title">${t('pTitle')}</div>
    <div class="ledger-num"><b>${n(done)}</b><span>${t('pOf',{all:n(s.all)})}</span><em><bdi dir="ltr">${pf}%</bdi></em></div></div>
-   <div class="ledger-sugg">${icon('brain','sm')}<span>${t('logicSays',{d:n(s.cl_d),a:n(s.cl_a)})}</span></div></div>
+   ${s.cl_d||s.cl_a?`<div class="ledger-sugg">${icon('brain','sm')}<span>${t('logicSays',{d:n(s.cl_d),a:n(s.cl_a)})}</span></div>`:''}</div>
   <div class="bar">${[['del',s.del],['arc',s.arc],['keep',s.keep]].filter(([,x])=>x).map(([c,x])=>`<span class="b-${c}" style="width:${w(x)}%"></span>`).join('')}</div>
   <div class="ledger-legend">${lg('del',s.del,t('sDel'))}${lg('arc',s.arc,t('sArc'))}${lg('keep',s.keep,t('sKeep'))}<span class="lg pii">${icon('lock','sm')}<b>${n(s.pii||0)}</b>${t('sPii')}</span><span class="lg viol">${icon('shield','sm')}<b>${n(s.risk2)}</b>${t('sViol',{n:n(s.risk3)})}</span></div>
   ${s.compared?`<div class="exec">${icon('ok','sm')}<span>${t('exec',{done:n(s.done),todo:n(s.todo)})}</span></div>`:`<div class="exec hint-only">${icon('swap','sm')}<span>${t('execHint')}</span></div>`}`}
@@ -126,6 +126,8 @@ function aiBox(ai){return icon('sparkle')+`<div>${ai.ready?t('aiReady',{pos:n(ai
 /** بيرسم صفحة كاملة: الإحصائيات، المساعد، الكروت، والتنقّل */
 export function draw(res,q){
  $('stats').innerHTML=stats(res);
+ // فلتر منطق Anas بيبيّن بس إذا في اقتراحات (ملف decisions.json)
+ const cg=$('clf')?.closest('.fgroup');if(cg)cg.hidden=!(res.stats.cl_d||res.stats.cl_a);
  $('aibox').innerHTML=aiBox(res.ai);
  $('count').innerHTML=t('results',{n:n(res.total)});
  $('list').innerHTML=res.rows.map(r=>card(r,q,res.ai.ready)).join('')||`<div class="empty-state"><div class="big">${icon('inbox')}</div><h2>${t('noResults')}</h2><p>${t('noResultsHint')}</p></div>`;

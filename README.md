@@ -10,6 +10,8 @@ Windows · Arabic / English / German · Light & dark · MIT
 
 [English](#english) · [العربية](#العربية)
 
+<img src="docs/screenshots/review-en-dark.png" width="860" alt="FB Analyzer: review screen">
+
 </div>
 
 ---
@@ -34,6 +36,16 @@ reactions, decide what to **delete**, **archive** or **keep**, and track what yo
 - **Insights:** activity over time, the people you argue with most, active hours, topics.
 - **Undo for everything** (Ctrl+Z), daily backups, CSV export, optional password lock (AES-256).
 - **Keyboard first:** <kbd>D</kbd> delete · <kbd>A</kbd> archive · <kbd>K</kbd> keep · <kbd>↑</kbd>/<kbd>↓</kbd> move · <kbd>/</kbd> search.
+
+### Screenshots
+
+<sub>All screenshots use an invented demo account: names, numbers and places are not real.</sub>
+
+| Insights | Photos that reveal where you were |
+|---|---|
+| <img src="docs/screenshots/insights-en-dark.png" alt="Insights"> | <img src="docs/screenshots/photos-ar.png" alt="Photo locations"> |
+| **Personal info, masked** | **About** |
+| <img src="docs/screenshots/privacy-ar.png" alt="Personal info scan"> | <img src="docs/screenshots/about-en-dark.png" alt="About"> |
 
 ### Privacy
 
@@ -68,6 +80,12 @@ cargo tauri build        # target\release\bundle\nsis\*.exe
 ```
 
 `build.ps1` runs the tests, builds the exe and creates desktop and Start-menu shortcuts.
+
+No export of your own yet? Generate a fake one (invented account, posts, photos with GPS) and open it in the app:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docs\make-demo.ps1 -out demo.zip
+```
 
 ### Project layout
 
@@ -114,6 +132,14 @@ If you put a `decisions.json` in `%APPDATA%\com.anas.fbanalyzer\`, the app uses 
 - **متابعة الحذف:** افتح تنزيل أحدث والبرنامج بيعلّم شو اختفى فعلاً من فيسبوك.
 - **إحصائيات:** نشاطك مع الوقت، مين بتتناقش معهم أكتر، ساعات النشاط، المواضيع.
 - **تراجع عن أي شي** (Ctrl+Z)، نسخ احتياطية يومية، تصدير CSV، وقفل بكلمة سر (AES-256).
+
+### صور من البرنامج
+
+<sub>كل الصور من حساب تجريبي: الأسماء والأرقام والأماكن مش حقيقية.</sub>
+
+<img src="docs/screenshots/review-ar.png" alt="المراجعة">
+
+<img src="docs/screenshots/insights-ar.png" alt="الإحصائيات">
 
 ### الخصوصية
 

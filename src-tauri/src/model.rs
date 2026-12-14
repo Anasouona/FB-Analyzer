@@ -466,6 +466,8 @@ impl Model {
         let tags: Vec<&str> = f.tags.iter().map(String::as_str).collect();
         let risk: u8 = f.risk.parse().unwrap_or(0);
         let aimin: Option<f64> = if self.ai.ready { f.aimin.parse().ok() } else { None };
+        // بدون قرارات مبدئية (منطق Anas) فلتر التصنيف ما إلو معنى: منتجاهله بدل ما تطلع القائمة فاضية
+        let clf = if self.rows.iter().any(|r| r.item.cl != "K") { f.clf.as_str() } else { "" };
         let mut cur: Vec<usize> = (0..self.rows.len())
             .filter(|&i| {
                 let r = &self.rows[i];
@@ -475,7 +477,7 @@ impl Model {
                     && (q.is_empty() || r.lc.contains(&q))
                     && (tags.is_empty()
                         || tags.iter().any(|t| if *t == UNTAGGED { it.tags.is_empty() } else { it.tags.iter().any(|x| x == t) }))
-                    && (f.clf.is_empty() || f.clf.contains(it.cl.as_str()))
+                    && (clf.is_empty() || clf.contains(it.cl.as_str()))
                     && (f.who.is_empty() || it.where_ == f.who)
                     && (risk == 0 || r.rl >= risk)
                     && match f.pii.as_str() {
